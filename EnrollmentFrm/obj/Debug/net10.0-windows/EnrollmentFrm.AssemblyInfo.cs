@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnrollmentFrm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+35686d685e602bf68478c8ad374c5ba899f53759")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c2049a728cd6db265e29110107a84311f9d09acc")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnrollmentFrm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnrollmentFrm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
