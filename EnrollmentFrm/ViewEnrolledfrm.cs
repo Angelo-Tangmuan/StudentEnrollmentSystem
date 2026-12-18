@@ -1,5 +1,4 @@
-﻿using System.Data;
-using EnrollmentBusinessLogic;
+﻿using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
@@ -22,11 +21,11 @@ namespace EnrollmentFrm
             {
                 Studentlbl.Text = service.GetStudentDetails(user.Username);
 
-                DataTable subjects = service.GetEnrolledSubjects(user.Username);
+                List<Subject> subjects = service.GetEnrolledSubjects(user.Username);
                 Subjectsdgv.AutoGenerateColumns = false;
                 Subjectsdgv.DataSource = subjects;
 
-                if (subjects.Rows.Count == 0)
+                if (subjects.Count == 0)
                     Unitslbl.Text = "You are not enrolled in any subjects yet.";
                 else
                     Unitslbl.Text = $"Total units: {service.GetEnrolledUnits(user.Username)}";

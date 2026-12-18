@@ -67,7 +67,7 @@
             // 
             // SubjectCodecol
             // 
-            SubjectCodecol.DataPropertyName = "SubjectCode";
+            SubjectCodecol.DataPropertyName = "Code";
             SubjectCodecol.HeaderText = "Subject Code";
             SubjectCodecol.Name = "SubjectCodecol";
             SubjectCodecol.ReadOnly = true;
@@ -75,7 +75,7 @@
             // 
             // SubjectTitlecol
             // 
-            SubjectTitlecol.DataPropertyName = "SubjectTitle";
+            SubjectTitlecol.DataPropertyName = "Title";
             SubjectTitlecol.HeaderText = "Subject Title";
             SubjectTitlecol.Name = "SubjectTitlecol";
             SubjectTitlecol.ReadOnly = true;

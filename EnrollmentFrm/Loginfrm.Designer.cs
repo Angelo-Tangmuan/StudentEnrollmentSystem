@@ -30,114 +30,171 @@
         {
             Titlelbl = new Label();
             Subtitlelbl = new Label();
-            label1 = new Label();
+            Rolepnl = new Panel();
+            Studentbtn = new Button();
+            Facultybtn = new Button();
+            Loginpnl = new Panel();
+            Usernamelbl = new Label();
             Usernametxt = new TextBox();
-            label2 = new Label();
+            Passwordlbl = new Label();
             Passwordtxt = new TextBox();
             Loginbtn = new Button();
-            Hintlbl = new Label();
+            Backbtn = new Button();
+            Rolepnl.SuspendLayout();
+            Loginpnl.SuspendLayout();
             SuspendLayout();
             // 
             // Titlelbl
             // 
-            Titlelbl.AutoSize = true;
+            Titlelbl.AutoSize = false;
             Titlelbl.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point);
-            Titlelbl.Location = new Point(38, 24);
+            Titlelbl.Location = new Point(0, 24);
             Titlelbl.Name = "Titlelbl";
+            Titlelbl.Size = new Size(380, 36);
             Titlelbl.TabIndex = 0;
             Titlelbl.Text = "Student Enrollment System";
+            Titlelbl.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Subtitlelbl
             // 
-            Subtitlelbl.AutoSize = true;
-            Subtitlelbl.Location = new Point(40, 62);
+            Subtitlelbl.AutoSize = false;
+            Subtitlelbl.Location = new Point(0, 66);
             Subtitlelbl.Name = "Subtitlelbl";
+            Subtitlelbl.Size = new Size(380, 20);
             Subtitlelbl.TabIndex = 1;
-            Subtitlelbl.Text = "Log in to continue.";
+            Subtitlelbl.Text = "Please select your role.";
+            Subtitlelbl.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // label1
+            // Rolepnl
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(40, 105);
-            label1.Name = "label1";
-            label1.TabIndex = 2;
-            label1.Text = "Username:";
+            Rolepnl.Controls.Add(Studentbtn);
+            Rolepnl.Controls.Add(Facultybtn);
+            Rolepnl.Location = new Point(0, 105);
+            Rolepnl.Name = "Rolepnl";
+            Rolepnl.Size = new Size(380, 225);
+            Rolepnl.TabIndex = 2;
+            // 
+            // Studentbtn
+            // 
+            Studentbtn.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            Studentbtn.Location = new Point(40, 25);
+            Studentbtn.Name = "Studentbtn";
+            Studentbtn.Size = new Size(300, 60);
+            Studentbtn.TabIndex = 0;
+            Studentbtn.Text = "Student";
+            Studentbtn.UseVisualStyleBackColor = true;
+            Studentbtn.Click += Studentbtn_Click;
+            // 
+            // Facultybtn
+            // 
+            Facultybtn.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
+            Facultybtn.Location = new Point(40, 105);
+            Facultybtn.Name = "Facultybtn";
+            Facultybtn.Size = new Size(300, 60);
+            Facultybtn.TabIndex = 1;
+            Facultybtn.Text = "Faculty";
+            Facultybtn.UseVisualStyleBackColor = true;
+            Facultybtn.Click += Facultybtn_Click;
+            // 
+            // Loginpnl
+            // 
+            Loginpnl.Controls.Add(Usernamelbl);
+            Loginpnl.Controls.Add(Usernametxt);
+            Loginpnl.Controls.Add(Passwordlbl);
+            Loginpnl.Controls.Add(Passwordtxt);
+            Loginpnl.Controls.Add(Loginbtn);
+            Loginpnl.Controls.Add(Backbtn);
+            Loginpnl.Location = new Point(0, 105);
+            Loginpnl.Name = "Loginpnl";
+            Loginpnl.Size = new Size(380, 225);
+            Loginpnl.TabIndex = 3;
+            Loginpnl.Visible = false;
+            // 
+            // Usernamelbl
+            // 
+            Usernamelbl.AutoSize = true;
+            Usernamelbl.Location = new Point(40, 0);
+            Usernamelbl.Name = "Usernamelbl";
+            Usernamelbl.TabIndex = 0;
+            Usernamelbl.Text = "Username:";
             // 
             // Usernametxt
             // 
-            Usernametxt.Location = new Point(40, 125);
+            Usernametxt.Location = new Point(40, 20);
             Usernametxt.Name = "Usernametxt";
             Usernametxt.Size = new Size(300, 23);
-            Usernametxt.TabIndex = 3;
+            Usernametxt.TabIndex = 1;
             // 
-            // label2
+            // Passwordlbl
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(40, 160);
-            label2.Name = "label2";
-            label2.TabIndex = 4;
-            label2.Text = "Password:";
+            Passwordlbl.AutoSize = true;
+            Passwordlbl.Location = new Point(40, 55);
+            Passwordlbl.Name = "Passwordlbl";
+            Passwordlbl.TabIndex = 2;
+            Passwordlbl.Text = "Password:";
             // 
             // Passwordtxt
             // 
-            Passwordtxt.Location = new Point(40, 180);
+            Passwordtxt.Location = new Point(40, 75);
             Passwordtxt.Name = "Passwordtxt";
             Passwordtxt.Size = new Size(300, 23);
-            Passwordtxt.TabIndex = 5;
+            Passwordtxt.TabIndex = 2;
             Passwordtxt.UseSystemPasswordChar = true;
             // 
             // Loginbtn
             // 
-            Loginbtn.Location = new Point(40, 225);
+            Loginbtn.Location = new Point(40, 120);
             Loginbtn.Name = "Loginbtn";
             Loginbtn.Size = new Size(300, 36);
-            Loginbtn.TabIndex = 6;
+            Loginbtn.TabIndex = 3;
             Loginbtn.Text = "Log in";
             Loginbtn.UseVisualStyleBackColor = true;
             Loginbtn.Click += Loginbtn_Click;
             // 
-            // Hintlbl
+            // Backbtn
             // 
-            Hintlbl.AutoSize = true;
-            Hintlbl.ForeColor = SystemColors.GrayText;
-            Hintlbl.Location = new Point(40, 275);
-            Hintlbl.Name = "Hintlbl";
-            Hintlbl.TabIndex = 7;
-            Hintlbl.Text = "Students: your username is your student number.";
+            Backbtn.Location = new Point(40, 164);
+            Backbtn.Name = "Backbtn";
+            Backbtn.Size = new Size(300, 30);
+            Backbtn.TabIndex = 4;
+            Backbtn.Text = "Back";
+            Backbtn.UseVisualStyleBackColor = true;
+            Backbtn.Click += Backbtn_Click;
             // 
             // Loginfrm
             // 
-            AcceptButton = Loginbtn;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(380, 315);
+            ClientSize = new Size(380, 335);
             Controls.Add(Titlelbl);
             Controls.Add(Subtitlelbl);
-            Controls.Add(label1);
-            Controls.Add(Usernametxt);
-            Controls.Add(label2);
-            Controls.Add(Passwordtxt);
-            Controls.Add(Loginbtn);
-            Controls.Add(Hintlbl);
+            Controls.Add(Rolepnl);
+            Controls.Add(Loginpnl);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "Loginfrm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Log in";
+            Rolepnl.ResumeLayout(false);
+            Loginpnl.ResumeLayout(false);
+            Loginpnl.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
         private Label Titlelbl;
         private Label Subtitlelbl;
-        private Label label1;
+        private Panel Rolepnl;
+        private Button Studentbtn;
+        private Button Facultybtn;
+        private Panel Loginpnl;
+        private Label Usernamelbl;
         private TextBox Usernametxt;
-        private Label label2;
+        private Label Passwordlbl;
         private TextBox Passwordtxt;
         private Button Loginbtn;
-        private Label Hintlbl;
+        private Button Backbtn;
     }
 }

@@ -9,6 +9,17 @@ namespace EnrollmentBusinessLogic
     {
         private readonly StudentData data = new StudentData();
 
+        // The programs a student can be added to: the short code is what is saved,
+        // the full name is what the screen shows.
+        public static readonly (string Code, string Name)[] Programs =
+        {
+            ("BSIT", "Bachelor of Science in Information Technology"),
+            ("DIT", "Diploma in Information Technology")
+        };
+
+        // The sections that exist in every year level.
+        public static readonly string[] Sections = { "1", "2" };
+
         // Registers a student and creates their login. Returns the new student number
         // and a temporary password. The password can only be shown now, because
         // only a hash of it is stored.
@@ -22,8 +33,14 @@ namespace EnrollmentBusinessLogic
             if (program == "" || yearLevel == "" || section == "")
                 throw new ArgumentException("Please select the program, year and section.");
 
+            if (!Programs.Any(p => p.Code == program))
+                throw new ArgumentException("Please select a valid program.");
+
             if (!int.TryParse(yearLevel, out int year) || year < 1 || year > 4)
                 throw new ArgumentException("Year must be a number from 1 to 4.");
+
+            if (!Sections.Contains(section))
+                throw new ArgumentException("Section must be " + string.Join(" or ", Sections) + ".");
 
             int next = data.GetLastStudentSequence() + 1;
             string studentNumber = $"{DateTime.Now.Year}-{next:D5}-BN-0";
@@ -35,9 +52,9 @@ namespace EnrollmentBusinessLogic
             return (studentNumber, temporaryPassword);
         }
 
-        public DataTable GetSubjects()
+        public List<Subject> GetSubjects()
         {
-            return data.GetSubjects();
+            return ToSubjects(data.GetSubjects());
         }
 
         // A student can take at most this many units.
@@ -83,7 +100,7 @@ namespace EnrollmentBusinessLogic
         }
 
         // The subjects the student is not enrolled in yet.
-        public DataTable GetAvailableSubjects(string studentNumber)
+        public List<Subject> GetAvailableSubjects(string studentNumber)
         {
             studentNumber = CheckStudent(studentNumber);
 
@@ -92,22 +109,24 @@ namespace EnrollmentBusinessLogic
                 .Select(row => (string)row["SubjectCode"])
                 .ToList();
 
-            DataTable subjects = data.GetSubjects();
-            List<DataRow> alreadyTaken = subjects.Rows
-                .Cast<DataRow>()
-                .Where(row => enrolled.Contains((string)row["SubjectCode"]))
+            return ToSubjects(data.GetSubjects())
+                .Where(subject => !enrolled.Contains(subject.Code))
                 .ToList();
-
-            foreach (DataRow row in alreadyTaken)
-                subjects.Rows.Remove(row);
-
-            return subjects;
         }
 
         public int GetEnrolledUnits(string studentNumber)
         {
             studentNumber = CheckStudent(studentNumber);
             return SumUnits(data.GetEnrolledSubjects(studentNumber));
+        }
+
+        // The data layer gives back raw table rows. Everything above it gets Subject objects.
+        private static List<Subject> ToSubjects(DataTable table)
+        {
+            return table.Rows
+                .Cast<DataRow>()
+                .Select(row => new Subject((string)row["SubjectCode"], (string)row["SubjectTitle"], (int)row["Units"]))
+                .ToList();
         }
 
         private static int SumUnits(DataTable subjects)
@@ -135,21 +154,25 @@ namespace EnrollmentBusinessLogic
             data.DeleteEnrollments(studentNumber, subjectCodes);
         }
 
-        public DataTable GetEnrolledSubjects(string studentNumber)
+        public List<Subject> GetEnrolledSubjects(string studentNumber)
         {
             studentNumber = CheckStudent(studentNumber);
-            return data.GetEnrolledSubjects(studentNumber);
+            return ToSubjects(data.GetEnrolledSubjects(studentNumber));
         }
 
-        // Checks the student number and returns a line describing the student.
+        // Checks the student number and returns a line describing the student:
+        // "Garcia, Juan C. - BSIT 2-1" (Surname, First Name Middle Initial. - Program Year-Section).
         // Throws an ArgumentException if the number is blank or not found.
         public string GetStudentDetails(string studentNumber)
         {
             studentNumber = CheckStudent(studentNumber);
             DataRow row = data.GetStudent(studentNumber).Rows[0];
 
-            string middle = row["MiddleName"] == DBNull.Value ? "" : " " + (string)row["MiddleName"];
-            return $"{row["FirstName"]}{middle} {row["LastName"]} - {row["Program"]}, Year {row["YearLevel"]}, Section {row["Section"]}";
+            string middle = row["MiddleName"] == DBNull.Value ? "" : ((string)row["MiddleName"]).Trim();
+            string initial = middle == "" ? "" : $" {char.ToUpper(middle[0])}.";
+
+            string name = $"{row["LastName"]}, {row["FirstName"]}{initial}";
+            return $"{name} - {row["Program"]} {row["YearLevel"]}-{row["Section"]}";
         }
 
         // Names must start with a letter and may contain letters, spaces, hyphens,

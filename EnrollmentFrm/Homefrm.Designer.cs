@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             Titlelbl = new Label();
-            Subtitlelbl = new Label();
             Stepslbl = new Label();
             SuspendLayout();
             // 
@@ -42,19 +41,11 @@
             Titlelbl.TabIndex = 0;
             Titlelbl.Text = "Student Enrollment System";
             // 
-            // Subtitlelbl
-            // 
-            Subtitlelbl.AutoSize = true;
-            Subtitlelbl.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
-            Subtitlelbl.Location = new Point(124, 150);
-            Subtitlelbl.Name = "Subtitlelbl";
-            Subtitlelbl.TabIndex = 1;
-            // 
             // Stepslbl
             // 
             Stepslbl.AutoSize = true;
             Stepslbl.Font = new Font("Segoe UI", 11F, FontStyle.Regular, GraphicsUnit.Point);
-            Stepslbl.Location = new Point(124, 200);
+            Stepslbl.Location = new Point(124, 150);
             Stepslbl.Name = "Stepslbl";
             Stepslbl.TabIndex = 2;
             // 
@@ -64,7 +55,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(Stepslbl);
-            Controls.Add(Subtitlelbl);
             Controls.Add(Titlelbl);
             Name = "Homefrm";
             Text = "Home";
@@ -75,7 +65,6 @@
         #endregion
 
         private Label Titlelbl;
-        private Label Subtitlelbl;
         private Label Stepslbl;
     }
 }

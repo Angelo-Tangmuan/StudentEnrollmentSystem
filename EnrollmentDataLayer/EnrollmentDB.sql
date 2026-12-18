@@ -1,5 +1,4 @@
-﻿-- Run this in SQL Server Management Studio or the VS Code SQL Server extension.
--- WARNING: it deletes any existing EnrollmentDB database and starts fresh.
+﻿-- WARNING: it deletes any existing "EnrollmentDB" database and starts fresh.
 USE master;
 GO
 IF DB_ID('EnrollmentDB') IS NOT NULL
@@ -43,12 +42,24 @@ CREATE TABLE Accounts (
     Role         VARCHAR(10)   NOT NULL CHECK (Role IN ('Faculty', 'Student'))
 );
 
--- Sample subjects: replace the codes and units with your real ones.
 INSERT INTO Subjects (SubjectCode, SubjectTitle, Units) VALUES
     ('SUBJ101', 'Introduction to Computing', 3),
     ('SUBJ102', 'Basic Computer Hardware Servicing', 3),
     ('SUBJ103', 'PATHFIT 1', 2),
-    ('SUBJ104', 'Advanced Programming', 3);
+    ('SUBJ104', 'Advanced Programming', 3),
+    ('SUBJ105', 'Fundamentals of Research', 3),
+    ('SUBJ106', 'Multimedia', 3),
+    ('SUBJ107', 'Systems Analysis and Design', 3),
+    ('SUBJ108', 'Project Management', 3),
+    ('SUBJ109', 'Web Development', 3),
+    ('SUBJ110', 'Object Oriented Programming', 3),
+    ('SUBJ111', 'Information Management', 3),
+    ('SUBJ112', 'Business Intelligence', 3),
+    ('SUBJ113', 'Network Administration', 3),
+    ('SUBJ114', 'Basic Electronics', 2),
+    ('SUBJ115', 'Discrete Structures', 3),
+    ('SUBJ116', 'Technopreneurship', 3),
+    ('SUBJ117', 'Operating Systems', 3);
 
 -- Starting faculty account.  Username: faculty   Password: faculty123
 INSERT INTO Accounts (Username, PasswordHash, Role) VALUES

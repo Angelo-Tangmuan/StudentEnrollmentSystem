@@ -1,5 +1,4 @@
-﻿using System.Data;
-using EnrollmentBusinessLogic;
+﻿using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
@@ -27,12 +26,12 @@ namespace EnrollmentFrm
 
                 // The business layer decides which subjects are still available.
                 Subjectsclb.Items.Clear();
-                foreach (DataRow row in service.GetAvailableSubjects(studentNumber).Rows)
-                    Subjectsclb.Items.Add(ToItem(row));
+                foreach (Subject subject in service.GetAvailableSubjects(studentNumber))
+                    Subjectsclb.Items.Add(ToItem(subject));
 
                 Enrolledlst.Items.Clear();
-                foreach (DataRow row in service.GetEnrolledSubjects(studentNumber).Rows)
-                    Enrolledlst.Items.Add(ToItem(row));
+                foreach (Subject subject in service.GetEnrolledSubjects(studentNumber))
+                    Enrolledlst.Items.Add(ToItem(subject));
             }
             catch (Exception ex)
             {
@@ -40,9 +39,9 @@ namespace EnrollmentFrm
             }
         }
 
-        private static SubjectItem ToItem(DataRow row)
+        private static SubjectItem ToItem(Subject subject)
         {
-            return new SubjectItem((string)row["SubjectCode"], $"{row["SubjectTitle"]} ({row["Units"]} units)");
+            return new SubjectItem(subject.Code, $"{subject.Title} ({subject.Units} units)");
         }
 
         private void Enrollbtn_Click(object sender, EventArgs e)

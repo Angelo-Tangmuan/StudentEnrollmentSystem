@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Rootlay = new TableLayoutPanel();
+            Contentpnl = new Panel();
             Studentlbl = new Label();
             Unitslbl = new Label();
             label2 = new Label();
@@ -35,27 +37,60 @@
             label3 = new Label();
             Enrolledlst = new ListBox();
             Enrollbtn = new Button();
+            Rootlay.SuspendLayout();
+            Contentpnl.SuspendLayout();
             SuspendLayout();
+            // 
+            // Rootlay
+            // 
+            // Three columns: empty | content | empty, so the content is always centered sideways.
+            Rootlay.ColumnCount = 3;
+            Rootlay.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            Rootlay.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            Rootlay.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            Rootlay.RowCount = 1;
+            Rootlay.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            Rootlay.Controls.Add(Contentpnl, 1, 0);
+            Rootlay.Dock = DockStyle.Fill;
+            Rootlay.Location = new Point(0, 0);
+            Rootlay.Name = "Rootlay";
+            Rootlay.Size = new Size(800, 450);
+            Rootlay.TabIndex = 0;
+            // 
+            // Contentpnl
+            // 
+            Contentpnl.Anchor = AnchorStyles.Top;
+            Contentpnl.Controls.Add(Studentlbl);
+            Contentpnl.Controls.Add(Unitslbl);
+            Contentpnl.Controls.Add(label2);
+            Contentpnl.Controls.Add(Subjectsclb);
+            Contentpnl.Controls.Add(label3);
+            Contentpnl.Controls.Add(Enrolledlst);
+            Contentpnl.Controls.Add(Enrollbtn);
+            Contentpnl.Margin = new Padding(3, 25, 3, 3);
+            Contentpnl.Name = "Contentpnl";
+            Contentpnl.Size = new Size(660, 340);
+            Contentpnl.TabIndex = 0;
             // 
             // Studentlbl
             // 
             Studentlbl.AutoSize = true;
             Studentlbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            Studentlbl.Location = new Point(70, 25);
+            Studentlbl.Location = new Point(0, 0);
             Studentlbl.Name = "Studentlbl";
             Studentlbl.TabIndex = 0;
             // 
             // Unitslbl
             // 
             Unitslbl.AutoSize = true;
-            Unitslbl.Location = new Point(70, 50);
+            Unitslbl.Location = new Point(0, 25);
             Unitslbl.Name = "Unitslbl";
             Unitslbl.TabIndex = 1;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(70, 90);
+            label2.Location = new Point(0, 65);
             label2.Name = "label2";
             label2.TabIndex = 2;
             label2.Text = "Available subjects:";
@@ -64,7 +99,7 @@
             // 
             Subjectsclb.CheckOnClick = true;
             Subjectsclb.FormattingEnabled = true;
-            Subjectsclb.Location = new Point(70, 112);
+            Subjectsclb.Location = new Point(0, 87);
             Subjectsclb.Name = "Subjectsclb";
             Subjectsclb.Size = new Size(330, 184);
             Subjectsclb.TabIndex = 3;
@@ -72,7 +107,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(430, 90);
+            label3.Location = new Point(360, 65);
             label3.Name = "label3";
             label3.TabIndex = 4;
             label3.Text = "Already enrolled:";
@@ -82,7 +117,7 @@
             Enrolledlst.BackColor = Color.Honeydew;
             Enrolledlst.ForeColor = Color.DarkGreen;
             Enrolledlst.FormattingEnabled = true;
-            Enrolledlst.Location = new Point(430, 112);
+            Enrolledlst.Location = new Point(360, 87);
             Enrolledlst.Name = "Enrolledlst";
             Enrolledlst.SelectionMode = SelectionMode.None;
             Enrolledlst.Size = new Size(300, 184);
@@ -91,7 +126,8 @@
             // 
             // Enrollbtn
             // 
-            Enrollbtn.Location = new Point(240, 320);
+            // Centered under the two lists: (660 - 160) / 2 = 250.
+            Enrollbtn.Location = new Point(250, 295);
             Enrollbtn.Name = "Enrollbtn";
             Enrollbtn.Size = new Size(160, 40);
             Enrollbtn.TabIndex = 6;
@@ -104,22 +140,20 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(Studentlbl);
-            Controls.Add(Unitslbl);
-            Controls.Add(label2);
-            Controls.Add(Subjectsclb);
-            Controls.Add(label3);
-            Controls.Add(Enrolledlst);
-            Controls.Add(Enrollbtn);
+            Controls.Add(Rootlay);
             Name = "EnrollSubjectfrm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Enroll in Subject";
+            Contentpnl.ResumeLayout(false);
+            Contentpnl.PerformLayout();
+            Rootlay.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
+        private TableLayoutPanel Rootlay;
+        private Panel Contentpnl;
         private Label Studentlbl;
         private Label Unitslbl;
         private Label label2;

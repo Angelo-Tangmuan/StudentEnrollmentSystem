@@ -1,5 +1,4 @@
-﻿using System.Data;
-using EnrollmentBusinessLogic;
+﻿using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
@@ -34,17 +33,17 @@ namespace EnrollmentFrm
 
         private void ShowSubjects()
         {
-            DataTable enrolled = service.GetEnrolledSubjects(StudentNumbertxt.Text);
+            List<Subject> enrolled = service.GetEnrolledSubjects(StudentNumbertxt.Text);
 
             Subjectsclb.Items.Clear();
-            foreach (DataRow row in enrolled.Rows)
+            foreach (Subject subject in enrolled)
             {
                 Subjectsclb.Items.Add(new SubjectItem(
-                    (string)row["SubjectCode"],
-                    $"{row["SubjectTitle"]} ({row["Units"]} units)"));
+                    subject.Code,
+                    $"{subject.Title} ({subject.Units} units)"));
             }
 
-            if (enrolled.Rows.Count == 0)
+            if (enrolled.Count == 0)
             {
                 Subjectspnl.Visible = false;
                 MessageBox.Show("This student has no enrolled subjects to drop.");
