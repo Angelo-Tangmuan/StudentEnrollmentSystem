@@ -5,21 +5,21 @@ namespace EnrollmentFrm
         public Main()
         {
             InitializeComponent();
+
+            // Each tab shows one form, so switching tabs never closes anything.
+            Embed(Hometab, new Homefrm());
+            Embed(AddStudenttab, new AddStudentfrm());
+            Embed(EnrollSubjecttab, new EnrollSubjectfrm());
+            Embed(ViewEnrolledtab, new ViewEnrolledfrm());
         }
 
-        private void AddStudentbtn_Click(object sender, EventArgs e)
+        private static void Embed(TabPage page, Form form)
         {
-            AddStudentfrm nextForm = new AddStudentfrm();
-        }
-
-        private void EnrollSubjectbtn_Click(object sender, EventArgs e)
-        {
-            EnrollSubjectfrm nextForm = new EnrollSubjectfrm();
-        }
-
-        private void ViewEnrolledbtn_Click(object sender, EventArgs e)
-        {
-            ViewEnrolledfrm nextForm = new ViewEnrolledfrm();
+            form.TopLevel = false;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.Dock = DockStyle.Fill;
+            page.Controls.Add(form);
+            form.Show();
         }
     }
 }
