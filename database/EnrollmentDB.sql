@@ -1,4 +1,13 @@
--- Run this once in SQL Server Management Studio or the VS Code SQL Server extension.
+﻿-- Run this in SQL Server Management Studio or the VS Code SQL Server extension.
+-- WARNING: it deletes any existing EnrollmentDB database and starts fresh.
+USE master;
+GO
+IF DB_ID('EnrollmentDB') IS NOT NULL
+BEGIN
+    ALTER DATABASE EnrollmentDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE EnrollmentDB;
+END
+GO
 CREATE DATABASE EnrollmentDB;
 GO
 USE EnrollmentDB;
@@ -26,10 +35,22 @@ CREATE TABLE Enrollments (
     PRIMARY KEY (StudentNumber, SubjectCode)
 );
 
+-- Logins. A student's username is their student number.
+-- The password is never stored, only a salted hash of it.
+CREATE TABLE Accounts (
+    Username     VARCHAR(20)   NOT NULL PRIMARY KEY,
+    PasswordHash NVARCHAR(200) NOT NULL,
+    Role         VARCHAR(10)   NOT NULL CHECK (Role IN ('Faculty', 'Student'))
+);
+
 -- Sample subjects: replace the codes and units with your real ones.
 INSERT INTO Subjects (SubjectCode, SubjectTitle, Units) VALUES
     ('SUBJ101', 'Introduction to Computing', 3),
     ('SUBJ102', 'Basic Computer Hardware Servicing', 3),
     ('SUBJ103', 'PATHFIT 1', 2),
     ('SUBJ104', 'Advanced Programming', 3);
+
+-- Starting faculty account.  Username: faculty   Password: faculty123
+INSERT INTO Accounts (Username, PasswordHash, Role) VALUES
+    ('faculty', '100000.cuR7vSZb5hhGA9yV916UqQ==.cotHN0006SamOitMybYelKmkxodCZokfUFUfToG+8Dc=', 'Faculty');
 GO

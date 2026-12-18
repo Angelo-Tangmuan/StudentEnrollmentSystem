@@ -41,6 +41,14 @@
             label6 = new Label();
             Sectioncmb = new ComboBox();
             Savebtn = new Button();
+            Resultpnl = new Panel();
+            Resulttitlelbl = new Label();
+            label7 = new Label();
+            StudentNumberResulttxt = new TextBox();
+            label8 = new Label();
+            PasswordResulttxt = new TextBox();
+            Hintlbl = new Label();
+            Resultpnl.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -149,6 +157,70 @@
             Savebtn.Size = new Size(160, 40);
             Savebtn.TabIndex = 12;
             // 
+            // Resultpnl
+            // 
+            Resultpnl.Controls.Add(Resulttitlelbl);
+            Resultpnl.Controls.Add(label7);
+            Resultpnl.Controls.Add(StudentNumberResulttxt);
+            Resultpnl.Controls.Add(label8);
+            Resultpnl.Controls.Add(PasswordResulttxt);
+            Resultpnl.Controls.Add(Hintlbl);
+            Resultpnl.Location = new Point(530, 85);
+            Resultpnl.Name = "Resultpnl";
+            Resultpnl.Size = new Size(250, 190);
+            Resultpnl.TabIndex = 13;
+            Resultpnl.Visible = false;
+            // 
+            // Resulttitlelbl
+            // 
+            Resulttitlelbl.AutoSize = true;
+            Resulttitlelbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            Resulttitlelbl.Location = new Point(0, 0);
+            Resulttitlelbl.Name = "Resulttitlelbl";
+            Resulttitlelbl.TabIndex = 0;
+            Resulttitlelbl.Text = "Student account created";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(0, 32);
+            label7.Name = "label7";
+            label7.TabIndex = 1;
+            label7.Text = "Student number:";
+            // 
+            // StudentNumberResulttxt
+            // 
+            StudentNumberResulttxt.Location = new Point(0, 52);
+            StudentNumberResulttxt.Name = "StudentNumberResulttxt";
+            StudentNumberResulttxt.ReadOnly = true;
+            StudentNumberResulttxt.Size = new Size(230, 23);
+            StudentNumberResulttxt.TabIndex = 2;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(0, 88);
+            label8.Name = "label8";
+            label8.TabIndex = 3;
+            label8.Text = "Temporary password:";
+            // 
+            // PasswordResulttxt
+            // 
+            PasswordResulttxt.Location = new Point(0, 108);
+            PasswordResulttxt.Name = "PasswordResulttxt";
+            PasswordResulttxt.ReadOnly = true;
+            PasswordResulttxt.Size = new Size(230, 23);
+            PasswordResulttxt.TabIndex = 4;
+            // 
+            // Hintlbl
+            // 
+            Hintlbl.ForeColor = SystemColors.GrayText;
+            Hintlbl.Location = new Point(0, 145);
+            Hintlbl.Name = "Hintlbl";
+            Hintlbl.Size = new Size(240, 40);
+            Hintlbl.TabIndex = 5;
+            Hintlbl.Text = "Give these to the student. The password cannot be shown again.";
+            // 
             // AddStudentfrm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -167,9 +239,12 @@
             Controls.Add(label6);
             Controls.Add(Sectioncmb);
             Controls.Add(Savebtn);
+            Controls.Add(Resultpnl);
             Name = "AddStudentfrm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Add Student";
+            Resultpnl.ResumeLayout(false);
+            Resultpnl.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -189,5 +264,12 @@
         private Label label6;
         private ComboBox Sectioncmb;
         private Button Savebtn;
+        private Panel Resultpnl;
+        private Label Resulttitlelbl;
+        private Label label7;
+        private TextBox StudentNumberResulttxt;
+        private Label label8;
+        private TextBox PasswordResulttxt;
+        private Label Hintlbl;
     }
 }

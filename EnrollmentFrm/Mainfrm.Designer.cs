@@ -29,63 +29,51 @@
         private void InitializeComponent()
         {
             tabControl = new TabControl();
-            Hometab = new TabPage();
-            AddStudenttab = new TabPage();
-            EnrollSubjecttab = new TabPage();
-            ViewEnrolledtab = new TabPage();
-            tabControl.SuspendLayout();
+            Toppnl = new Panel();
+            Userlbl = new Label();
+            Logoutbtn = new Button();
+            Toppnl.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl
             // 
-            tabControl.Controls.Add(Hometab);
-            tabControl.Controls.Add(AddStudenttab);
-            tabControl.Controls.Add(EnrollSubjecttab);
-            tabControl.Controls.Add(ViewEnrolledtab);
             tabControl.Dock = DockStyle.Fill;
             tabControl.ItemSize = new Size(180, 30);
-            tabControl.Location = new Point(0, 0);
+            tabControl.Location = new Point(0, 36);
             tabControl.Name = "tabControl";
             tabControl.SelectedIndex = 0;
-            tabControl.Size = new Size(800, 500);
+            tabControl.SelectedIndexChanged += tabControl_SelectedIndexChanged;
+            tabControl.Size = new Size(800, 464);
             tabControl.SizeMode = TabSizeMode.Fixed;
             tabControl.TabIndex = 0;
             // 
-            // Hometab
+            // Toppnl
             // 
-            Hometab.Location = new Point(4, 34);
-            Hometab.Name = "Hometab";
-            Hometab.Size = new Size(792, 462);
-            Hometab.TabIndex = 0;
-            Hometab.Text = "Home";
-            Hometab.UseVisualStyleBackColor = true;
+            Toppnl.Controls.Add(Userlbl);
+            Toppnl.Controls.Add(Logoutbtn);
+            Toppnl.Dock = DockStyle.Top;
+            Toppnl.Location = new Point(0, 0);
+            Toppnl.Name = "Toppnl";
+            Toppnl.Size = new Size(800, 36);
+            Toppnl.TabIndex = 1;
             // 
-            // AddStudenttab
+            // Userlbl
             // 
-            AddStudenttab.Location = new Point(4, 34);
-            AddStudenttab.Name = "AddStudenttab";
-            AddStudenttab.Size = new Size(792, 462);
-            AddStudenttab.TabIndex = 1;
-            AddStudenttab.Text = "Add Student";
-            AddStudenttab.UseVisualStyleBackColor = true;
+            Userlbl.AutoSize = true;
+            Userlbl.Location = new Point(12, 10);
+            Userlbl.Name = "Userlbl";
+            Userlbl.TabIndex = 0;
             // 
-            // EnrollSubjecttab
+            // Logoutbtn
             // 
-            EnrollSubjecttab.Location = new Point(4, 34);
-            EnrollSubjecttab.Name = "EnrollSubjecttab";
-            EnrollSubjecttab.Size = new Size(792, 462);
-            EnrollSubjecttab.TabIndex = 2;
-            EnrollSubjecttab.Text = "Enroll in Subject";
-            EnrollSubjecttab.UseVisualStyleBackColor = true;
-            // 
-            // ViewEnrolledtab
-            // 
-            ViewEnrolledtab.Location = new Point(4, 34);
-            ViewEnrolledtab.Name = "ViewEnrolledtab";
-            ViewEnrolledtab.Size = new Size(792, 462);
-            ViewEnrolledtab.TabIndex = 3;
-            ViewEnrolledtab.Text = "View Enrolled Subjects";
-            ViewEnrolledtab.UseVisualStyleBackColor = true;
+            Logoutbtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            Logoutbtn.Location = new Point(698, 5);
+            Logoutbtn.Name = "Logoutbtn";
+            Logoutbtn.Size = new Size(90, 26);
+            Logoutbtn.TabIndex = 1;
+            Logoutbtn.Text = "Log out";
+            Logoutbtn.UseVisualStyleBackColor = true;
+            Logoutbtn.Click += Logoutbtn_Click;
             // 
             // Main
             // 
@@ -93,18 +81,20 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 500);
             Controls.Add(tabControl);
+            Controls.Add(Toppnl);
             Name = "Main";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Student Enrollment System";
-            tabControl.ResumeLayout(false);
+            Toppnl.ResumeLayout(false);
+            Toppnl.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
 
         private TabControl tabControl;
-        private TabPage Hometab;
-        private TabPage AddStudenttab;
-        private TabPage EnrollSubjecttab;
-        private TabPage ViewEnrolledtab;
+        private Panel Toppnl;
+        private Label Userlbl;
+        private Button Logoutbtn;
     }
 }

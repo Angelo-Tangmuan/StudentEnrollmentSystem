@@ -1,108 +1,50 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.Data;
 using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
-    public partial class EnrollSubjectfrm : Form
+    public partial class EnrollSubjectfrm : Form, IRefreshable
     {
         private readonly EnrollmentService service = new EnrollmentService();
+        private readonly UserAccount user;
 
-        // One line in a list: shows the title, remembers the code.
-        private class SubjectItem
-        {
-            public string Code { get; }
-            public string Title { get; }
-
-            public SubjectItem(string code, string title)
-            {
-                Code = code;
-                Title = title;
-            }
-
-            public override string ToString()
-            {
-                return Title;
-            }
-        }
-
-        public EnrollSubjectfrm()
+        public EnrollSubjectfrm(UserAccount user)
         {
             InitializeComponent();
+            this.user = user;
         }
 
-        // Step 1: check the student number. The subjects only appear if it is valid.
-        private void Checkbtn_Click(object sender, EventArgs e)
+        // A student's username is their student number.
+        // Called every time this tab is opened, and after enrolling.
+        public void RefreshData()
         {
             try
             {
-                Studentlbl.Text = service.GetStudentDetails(StudentNumbertxt.Text);
-                ShowSubjects();
-            }
-            catch (ArgumentException ex)
-            {
-                HideSubjects();
-                MessageBox.Show(ex.Message, "Check your input");
+                string studentNumber = user.Username;
+
+                Studentlbl.Text = service.GetStudentDetails(studentNumber);
+                Unitslbl.Text = $"Units enrolled: {service.GetEnrolledUnits(studentNumber)} of {EnrollmentService.MaxUnits}";
+
+                // The business layer decides which subjects are still available.
+                Subjectsclb.Items.Clear();
+                foreach (DataRow row in service.GetAvailableSubjects(studentNumber).Rows)
+                    Subjectsclb.Items.Add(ToItem(row));
+
+                Enrolledlst.Items.Clear();
+                foreach (DataRow row in service.GetEnrolledSubjects(studentNumber).Rows)
+                    Enrolledlst.Items.Add(ToItem(row));
             }
             catch (Exception ex)
             {
-                HideSubjects();
-                MessageBox.Show(ex.Message, "Database error");
+                MessageBox.Show(ex.Message, "Error");
             }
         }
 
-        // Subjects the student already has go in the green list, the rest in the checklist.
-        private void ShowSubjects()
+        private static SubjectItem ToItem(DataRow row)
         {
-            List<string> enrolledCodes = service.GetEnrolledSubjects(StudentNumbertxt.Text)
-                .Rows
-                .Cast<DataRow>()
-                .Select(row => (string)row["SubjectCode"])
-                .ToList();
-
-            Subjectsclb.Items.Clear();
-            Enrolledlst.Items.Clear();
-
-            foreach (DataRow row in service.GetSubjects().Rows)
-            {
-                SubjectItem item = new SubjectItem((string)row["SubjectCode"], (string)row["SubjectTitle"]);
-
-                if (enrolledCodes.Contains(item.Code))
-                    Enrolledlst.Items.Add(item);
-                else
-                    Subjectsclb.Items.Add(item);
-            }
-
-            Subjectspnl.Visible = true;
+            return new SubjectItem((string)row["SubjectCode"], $"{row["SubjectTitle"]} ({row["Units"]} units)");
         }
 
-        private void HideSubjects()
-        {
-            Subjectspnl.Visible = false;
-            Studentlbl.Text = "";
-        }
-
-        // Changing the number means it has to be checked again.
-        private void StudentNumbertxt_TextChanged(object sender, EventArgs e)
-        {
-            HideSubjects();
-        }
-
-        private void StudentNumbertxt_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true;
-                Checkbtn.PerformClick();
-            }
-        }
-
-        // Step 2: enroll the checked subjects.
         private void Enrollbtn_Click(object sender, EventArgs e)
         {
             try
@@ -112,12 +54,11 @@ namespace EnrollmentFrm
                     .Select(item => item.Code)
                     .ToList();
 
-                service.EnrollSubjects(StudentNumbertxt.Text, subjectCodes);
+                service.EnrollSubjects(user.Username, subjectCodes);
                 MessageBox.Show("Enrolled successfully.");
 
-                // Back to the start, ready for the next student.
-                StudentNumbertxt.Clear();
-                StudentNumbertxt.Focus();
+                // The enrolled subjects move to the green list.
+                RefreshData();
             }
             catch (ArgumentException ex)
             {

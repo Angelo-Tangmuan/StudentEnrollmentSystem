@@ -1,69 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿using System.Data;
 using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
-    public partial class ViewEnrolledfrm : Form
+    public partial class ViewEnrolledfrm : Form, IRefreshable
     {
         private readonly EnrollmentService service = new EnrollmentService();
+        private readonly UserAccount user;
 
-        public ViewEnrolledfrm()
+        public ViewEnrolledfrm(UserAccount user)
         {
             InitializeComponent();
+            this.user = user;
         }
 
-        private void Viewbtn_Click(object sender, EventArgs e)
+        // A student's username is their student number.
+        // Called every time this tab is opened, so new enrollments show up.
+        public void RefreshData()
         {
             try
             {
-                ClearResults();
+                Studentlbl.Text = service.GetStudentDetails(user.Username);
 
-                // Checks the student number and shows who the student is.
-                Studentlbl.Text = service.GetStudentDetails(StudentNumbertxt.Text);
-
-                DataTable subjects = service.GetEnrolledSubjects(StudentNumbertxt.Text);
+                DataTable subjects = service.GetEnrolledSubjects(user.Username);
                 Subjectsdgv.AutoGenerateColumns = false;
                 Subjectsdgv.DataSource = subjects;
 
                 if (subjects.Rows.Count == 0)
-                    MessageBox.Show("This student has no enrolled subjects yet.");
-            }
-            catch (ArgumentException ex)
-            {
-                ClearResults();
-                MessageBox.Show(ex.Message, "Check your input");
+                    Unitslbl.Text = "You are not enrolled in any subjects yet.";
+                else
+                    Unitslbl.Text = $"Total units: {service.GetEnrolledUnits(user.Username)}";
             }
             catch (Exception ex)
             {
-                ClearResults();
-                MessageBox.Show(ex.Message, "Database error");
-            }
-        }
-
-        private void ClearResults()
-        {
-            Studentlbl.Text = "";
-            Subjectsdgv.DataSource = null;
-        }
-
-        // Changing the number clears the old result so it never shows the wrong student.
-        private void StudentNumbertxt_TextChanged(object sender, EventArgs e)
-        {
-            ClearResults();
-        }
-
-        private void StudentNumbertxt_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true;
-                Viewbtn.PerformClick();
+                MessageBox.Show(ex.Message, "Error");
             }
         }
     }

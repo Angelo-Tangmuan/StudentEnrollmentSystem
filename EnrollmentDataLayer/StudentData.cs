@@ -6,15 +6,9 @@ namespace EnrollmentDataLayer
     // Only this class talks to the database.
     public class StudentData
     {
-        // Change Server= to match the SQL Server on your computer.
-        private const string ConnectionString =
-            @"Server=.\SQLEXPRESS;Database=EnrollmentDB;Integrated Security=True;TrustServerCertificate=True;";
-
         private static SqlConnection Open()
         {
-            SqlConnection connection = new SqlConnection(ConnectionString);
-            connection.Open();
-            return connection;
+            return Database.Open();
         }
 
         public int GetLastStudentSequence()
@@ -25,21 +19,39 @@ namespace EnrollmentDataLayer
             return (int)command.ExecuteScalar()!;
         }
 
-        public void InsertStudent(string studentNumber, string firstName, string middleName,
-            string lastName, string program, int yearLevel, string section)
+        // Saves the student and their login together: both are saved, or neither.
+        public void InsertStudentWithAccount(string studentNumber, string firstName, string middleName,
+            string lastName, string program, int yearLevel, string section, string passwordHash)
         {
             using SqlConnection connection = Open();
-            using SqlCommand command = new SqlCommand(
+            using SqlTransaction transaction = connection.BeginTransaction();
+
+            using (SqlCommand student = new SqlCommand(
                 @"INSERT INTO Students (StudentNumber, FirstName, MiddleName, LastName, Program, YearLevel, Section)
-                  VALUES (@StudentNumber, @FirstName, @MiddleName, @LastName, @Program, @YearLevel, @Section)", connection);
-            command.Parameters.AddWithValue("@StudentNumber", studentNumber);
-            command.Parameters.AddWithValue("@FirstName", firstName);
-            command.Parameters.AddWithValue("@MiddleName", middleName == "" ? DBNull.Value : middleName);
-            command.Parameters.AddWithValue("@LastName", lastName);
-            command.Parameters.AddWithValue("@Program", program);
-            command.Parameters.AddWithValue("@YearLevel", yearLevel);
-            command.Parameters.AddWithValue("@Section", section);
-            command.ExecuteNonQuery();
+                  VALUES (@StudentNumber, @FirstName, @MiddleName, @LastName, @Program, @YearLevel, @Section)",
+                connection, transaction))
+            {
+                student.Parameters.AddWithValue("@StudentNumber", studentNumber);
+                student.Parameters.AddWithValue("@FirstName", firstName);
+                student.Parameters.AddWithValue("@MiddleName", middleName == "" ? DBNull.Value : middleName);
+                student.Parameters.AddWithValue("@LastName", lastName);
+                student.Parameters.AddWithValue("@Program", program);
+                student.Parameters.AddWithValue("@YearLevel", yearLevel);
+                student.Parameters.AddWithValue("@Section", section);
+                student.ExecuteNonQuery();
+            }
+
+            // The student's username is their student number.
+            using (SqlCommand account = new SqlCommand(
+                "INSERT INTO Accounts (Username, PasswordHash, Role) VALUES (@Username, @PasswordHash, 'Student')",
+                connection, transaction))
+            {
+                account.Parameters.AddWithValue("@Username", studentNumber);
+                account.Parameters.AddWithValue("@PasswordHash", passwordHash);
+                account.ExecuteNonQuery();
+            }
+
+            transaction.Commit();
         }
 
         public bool StudentExists(string studentNumber)
@@ -98,6 +110,25 @@ namespace EnrollmentDataLayer
             }
 
             // Saves all subjects together, or none if one of them fails.
+            transaction.Commit();
+        }
+
+        public void DeleteEnrollments(string studentNumber, List<string> subjectCodes)
+        {
+            using SqlConnection connection = Open();
+            using SqlTransaction transaction = connection.BeginTransaction();
+
+            foreach (string subjectCode in subjectCodes)
+            {
+                using SqlCommand command = new SqlCommand(
+                    "DELETE FROM Enrollments WHERE StudentNumber = @StudentNumber AND SubjectCode = @SubjectCode",
+                    connection, transaction);
+                command.Parameters.AddWithValue("@StudentNumber", studentNumber);
+                command.Parameters.AddWithValue("@SubjectCode", subjectCode);
+                command.ExecuteNonQuery();
+            }
+
+            // Drops all the checked subjects together, or none if one of them fails.
             transaction.Commit();
         }
 
