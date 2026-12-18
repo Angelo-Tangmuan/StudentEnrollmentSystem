@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using EnrollmentBusinessLogic;
+﻿using EnrollmentBusinessLogic;
 
 namespace EnrollmentFrm
 {
@@ -22,11 +15,15 @@ namespace EnrollmentFrm
         {
             try
             {
-                string studentNumber = service.AddStudent(
+                (string studentNumber, string temporaryPassword) = service.AddStudent(
                     FirstNametxt.Text, MiddleNametxt.Text, LastNametxt.Text,
                     Programcmb.Text, Yearcmb.Text, Sectioncmb.Text);
 
-                MessageBox.Show("Student added. Student number: " + studentNumber);
+                // The password is only known right now, so show it for the faculty to hand over.
+                StudentNumberResulttxt.Text = studentNumber;
+                PasswordResulttxt.Text = temporaryPassword;
+                Resultpnl.Visible = true;
+                MessageBox.Show("Student added. The student number and temporary password are shown on the right.");
 
                 // Clear everything, ready for the next student.
                 FirstNametxt.Clear();

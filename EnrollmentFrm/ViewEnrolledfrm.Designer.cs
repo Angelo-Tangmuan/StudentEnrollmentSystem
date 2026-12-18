@@ -28,51 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            StudentNumbertxt = new TextBox();
-            Viewbtn = new Button();
-            Subjectsdgv = new DataGridView();
             Studentlbl = new Label();
+            Unitslbl = new Label();
+            Subjectsdgv = new DataGridView();
             SubjectCodecol = new DataGridViewTextBoxColumn();
             SubjectTitlecol = new DataGridViewTextBoxColumn();
             Unitscol = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)Subjectsdgv).BeginInit();
             SuspendLayout();
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Text = "Student Number:";
-            label1.Location = new Point(150, 63);
-            label1.Name = "label1";
-            label1.TabIndex = 0;
-            // 
-            // StudentNumbertxt
-            // 
-            StudentNumbertxt.Location = new Point(262, 60);
-            StudentNumbertxt.Name = "StudentNumbertxt";
-            StudentNumbertxt.Size = new Size(232, 23);
-            StudentNumbertxt.TabIndex = 1;
-            StudentNumbertxt.TextChanged += StudentNumbertxt_TextChanged;
-            StudentNumbertxt.KeyDown += StudentNumbertxt_KeyDown;
-            // 
-            // Viewbtn
-            // 
-            Viewbtn.Text = "View";
-            Viewbtn.UseVisualStyleBackColor = true;
-            Viewbtn.Click += Viewbtn_Click;
-            Viewbtn.Location = new Point(510, 59);
-            Viewbtn.Name = "Viewbtn";
-            Viewbtn.Size = new Size(140, 25);
-            Viewbtn.TabIndex = 2;
-            // 
             // Studentlbl
             // 
             Studentlbl.AutoSize = true;
             Studentlbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            Studentlbl.Location = new Point(150, 90);
+            Studentlbl.Location = new Point(150, 40);
             Studentlbl.Name = "Studentlbl";
-            Studentlbl.TabIndex = 4;
+            Studentlbl.TabIndex = 0;
+            // 
+            // Unitslbl
+            // 
+            Unitslbl.AutoSize = true;
+            Unitslbl.Location = new Point(150, 65);
+            Unitslbl.Name = "Unitslbl";
+            Unitslbl.TabIndex = 1;
             // 
             // Subjectsdgv
             // 
@@ -80,33 +58,33 @@
             Subjectsdgv.AllowUserToDeleteRows = false;
             Subjectsdgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             Subjectsdgv.Columns.AddRange(new DataGridViewColumn[] { SubjectCodecol, SubjectTitlecol, Unitscol });
+            Subjectsdgv.Location = new Point(150, 100);
+            Subjectsdgv.Name = "Subjectsdgv";
             Subjectsdgv.ReadOnly = true;
             Subjectsdgv.RowHeadersVisible = false;
-            Subjectsdgv.Location = new Point(150, 125);
-            Subjectsdgv.Name = "Subjectsdgv";
-            Subjectsdgv.Size = new Size(500, 245);
-            Subjectsdgv.TabIndex = 3;
+            Subjectsdgv.Size = new Size(500, 260);
+            Subjectsdgv.TabIndex = 2;
             // 
             // SubjectCodecol
             // 
-            SubjectCodecol.HeaderText = "Subject Code";
             SubjectCodecol.DataPropertyName = "SubjectCode";
+            SubjectCodecol.HeaderText = "Subject Code";
             SubjectCodecol.Name = "SubjectCodecol";
             SubjectCodecol.ReadOnly = true;
             SubjectCodecol.Width = 110;
             // 
             // SubjectTitlecol
             // 
-            SubjectTitlecol.HeaderText = "Subject Title";
             SubjectTitlecol.DataPropertyName = "SubjectTitle";
+            SubjectTitlecol.HeaderText = "Subject Title";
             SubjectTitlecol.Name = "SubjectTitlecol";
             SubjectTitlecol.ReadOnly = true;
             SubjectTitlecol.Width = 307;
             // 
             // Unitscol
             // 
-            Unitscol.HeaderText = "Units";
             Unitscol.DataPropertyName = "Units";
+            Unitscol.HeaderText = "Units";
             Unitscol.Name = "Unitscol";
             Unitscol.ReadOnly = true;
             Unitscol.Width = 80;
@@ -116,10 +94,8 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(label1);
-            Controls.Add(StudentNumbertxt);
-            Controls.Add(Viewbtn);
             Controls.Add(Studentlbl);
+            Controls.Add(Unitslbl);
             Controls.Add(Subjectsdgv);
             Name = "ViewEnrolledfrm";
             StartPosition = FormStartPosition.CenterParent;
@@ -131,11 +107,9 @@
 
         #endregion
 
-        private Label label1;
-        private TextBox StudentNumbertxt;
-        private Button Viewbtn;
-        private DataGridView Subjectsdgv;
         private Label Studentlbl;
+        private Label Unitslbl;
+        private DataGridView Subjectsdgv;
         private DataGridViewTextBoxColumn SubjectCodecol;
         private DataGridViewTextBoxColumn SubjectTitlecol;
         private DataGridViewTextBoxColumn Unitscol;

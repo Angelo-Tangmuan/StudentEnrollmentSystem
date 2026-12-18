@@ -28,90 +28,53 @@
         /// </summary>
         private void InitializeComponent()
         {
-            label1 = new Label();
-            StudentNumbertxt = new TextBox();
-            Checkbtn = new Button();
             Studentlbl = new Label();
-            Subjectspnl = new Panel();
+            Unitslbl = new Label();
             label2 = new Label();
             Subjectsclb = new CheckedListBox();
             label3 = new Label();
             Enrolledlst = new ListBox();
             Enrollbtn = new Button();
-            Subjectspnl.SuspendLayout();
             SuspendLayout();
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(70, 40);
-            label1.Name = "label1";
-            label1.TabIndex = 0;
-            label1.Text = "Student Number:";
-            // 
-            // StudentNumbertxt
-            // 
-            StudentNumbertxt.Location = new Point(182, 37);
-            StudentNumbertxt.Name = "StudentNumbertxt";
-            StudentNumbertxt.Size = new Size(232, 23);
-            StudentNumbertxt.TabIndex = 1;
-            StudentNumbertxt.TextChanged += StudentNumbertxt_TextChanged;
-            StudentNumbertxt.KeyDown += StudentNumbertxt_KeyDown;
-            // 
-            // Checkbtn
-            // 
-            Checkbtn.Location = new Point(430, 36);
-            Checkbtn.Name = "Checkbtn";
-            Checkbtn.Size = new Size(90, 25);
-            Checkbtn.TabIndex = 2;
-            Checkbtn.Text = "Check";
-            Checkbtn.UseVisualStyleBackColor = true;
-            Checkbtn.Click += Checkbtn_Click;
             // 
             // Studentlbl
             // 
             Studentlbl.AutoSize = true;
             Studentlbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
-            Studentlbl.Location = new Point(70, 72);
+            Studentlbl.Location = new Point(70, 25);
             Studentlbl.Name = "Studentlbl";
-            Studentlbl.TabIndex = 3;
+            Studentlbl.TabIndex = 0;
             // 
-            // Subjectspnl
+            // Unitslbl
             // 
-            Subjectspnl.Controls.Add(label2);
-            Subjectspnl.Controls.Add(Subjectsclb);
-            Subjectspnl.Controls.Add(label3);
-            Subjectspnl.Controls.Add(Enrolledlst);
-            Subjectspnl.Controls.Add(Enrollbtn);
-            Subjectspnl.Location = new Point(0, 100);
-            Subjectspnl.Name = "Subjectspnl";
-            Subjectspnl.Size = new Size(792, 290);
-            Subjectspnl.TabIndex = 4;
-            Subjectspnl.Visible = false;
+            Unitslbl.AutoSize = true;
+            Unitslbl.Location = new Point(70, 50);
+            Unitslbl.Name = "Unitslbl";
+            Unitslbl.TabIndex = 1;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(70, 0);
+            label2.Location = new Point(70, 90);
             label2.Name = "label2";
-            label2.TabIndex = 0;
+            label2.TabIndex = 2;
             label2.Text = "Available subjects:";
             // 
             // Subjectsclb
             // 
             Subjectsclb.CheckOnClick = true;
             Subjectsclb.FormattingEnabled = true;
-            Subjectsclb.Location = new Point(70, 22);
+            Subjectsclb.Location = new Point(70, 112);
             Subjectsclb.Name = "Subjectsclb";
             Subjectsclb.Size = new Size(330, 184);
-            Subjectsclb.TabIndex = 1;
+            Subjectsclb.TabIndex = 3;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(430, 0);
+            label3.Location = new Point(430, 90);
             label3.Name = "label3";
-            label3.TabIndex = 2;
+            label3.TabIndex = 4;
             label3.Text = "Already enrolled:";
             // 
             // Enrolledlst
@@ -119,20 +82,20 @@
             Enrolledlst.BackColor = Color.Honeydew;
             Enrolledlst.ForeColor = Color.DarkGreen;
             Enrolledlst.FormattingEnabled = true;
-            Enrolledlst.Location = new Point(430, 22);
+            Enrolledlst.Location = new Point(430, 112);
             Enrolledlst.Name = "Enrolledlst";
             Enrolledlst.SelectionMode = SelectionMode.None;
             Enrolledlst.Size = new Size(300, 184);
-            Enrolledlst.TabIndex = 3;
+            Enrolledlst.TabIndex = 5;
             Enrolledlst.TabStop = false;
             // 
             // Enrollbtn
             // 
-            Enrollbtn.Location = new Point(240, 230);
+            Enrollbtn.Location = new Point(240, 320);
             Enrollbtn.Name = "Enrollbtn";
             Enrollbtn.Size = new Size(160, 40);
-            Enrollbtn.TabIndex = 4;
-            Enrollbtn.Text = "Enroll";
+            Enrollbtn.TabIndex = 6;
+            Enrollbtn.Text = "Enroll selected";
             Enrollbtn.UseVisualStyleBackColor = true;
             Enrollbtn.Click += Enrollbtn_Click;
             // 
@@ -141,27 +104,24 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(label1);
-            Controls.Add(StudentNumbertxt);
-            Controls.Add(Checkbtn);
             Controls.Add(Studentlbl);
-            Controls.Add(Subjectspnl);
+            Controls.Add(Unitslbl);
+            Controls.Add(label2);
+            Controls.Add(Subjectsclb);
+            Controls.Add(label3);
+            Controls.Add(Enrolledlst);
+            Controls.Add(Enrollbtn);
             Name = "EnrollSubjectfrm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Enroll in Subject";
-            Subjectspnl.ResumeLayout(false);
-            Subjectspnl.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label label1;
-        private TextBox StudentNumbertxt;
-        private Button Checkbtn;
         private Label Studentlbl;
-        private Panel Subjectspnl;
+        private Label Unitslbl;
         private Label label2;
         private CheckedListBox Subjectsclb;
         private Label label3;

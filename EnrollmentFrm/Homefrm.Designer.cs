@@ -49,7 +49,6 @@
             Subtitlelbl.Location = new Point(124, 150);
             Subtitlelbl.Name = "Subtitlelbl";
             Subtitlelbl.TabIndex = 1;
-            Subtitlelbl.Text = "Use the tabs at the top to get started.";
             // 
             // Stepslbl
             // 
@@ -58,9 +57,6 @@
             Stepslbl.Location = new Point(124, 200);
             Stepslbl.Name = "Stepslbl";
             Stepslbl.TabIndex = 2;
-            Stepslbl.Text = "1.  Add Student - register a new student and get a student number." + "\r\n\r\n" +
-                "2.  Enroll in Subject - enter a student number and check the subjects." + "\r\n\r\n" +
-                "3.  View Enrolled Subjects - look up the subjects a student is enrolled in.";
             // 
             // Homefrm
             // 
